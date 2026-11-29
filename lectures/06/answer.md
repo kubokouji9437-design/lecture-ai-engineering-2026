@@ -19,6 +19,8 @@
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
 - 取り組んだレベル：基礎
-- やったこと：
-- 結果：
+- やったこと：mcp_agent.py に get_lecture_summary を追加して、mcp_agent に質問した。
+- 結果：ツール呼び出しで glossary_get_lecture_summary が呼び出されて質問に答えた。
 - 気づき・疑問：
+使用できるツールに get_lecture_summary を追加したので、INSTRUCTIONSに従ってget_lecture_summaryを使うようになったと理解しました。
+逆説的には、ツールが使用できるように許可されていないと、INSTRUCTIONSに書かれていても使わないことを理解しました。
