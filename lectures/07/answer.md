@@ -8,19 +8,79 @@
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::801829805030:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：website_bucket_name = "simplechat-web-a1f589b07ad3ebd23e7838ffcb"
+- STEP 4 の `cloudfront_distribution_id`：E1LG5KPRHUGFRE
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+2026-12-06T12:06:35.365000+00:00 2026/12/06/[$LATEST]6e54f0999554495590473ef53ccc2d4c Using model: us.amazon.nova-lite-v1:0
+2026-12-06T12:06:39.814000+00:00 2026/12/06/[$LATEST]6e54f0999554495590473ef53ccc2d4c Bedrock response: {"output": {"message": {"content": [{"text": "こんにちは！今日はどんなことをお手伝いできるでしょうか？質問や話題があれば、遠慮なく教えて下さいね。元気に過ごせていますか？"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 2, "outputTokens": 37, "totalTokens": 39, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-06T12:06:39.824000+00:00 2026/12/06/[$LATEST]6e54f0999554495590473ef53ccc2d4c REPORT RequestId: 6b499f7a-9d38-41e9-9c8e-24c9494a555a Duration: 6225.71 ms    Billed Duration: 6493 ms        Memory Size: 128 MB     Max Memory Used: 92 MB       Init Duration: 266.59 ms
+(aie2026-exercises)
 ```
 
 - 気づき・疑問：
+家のネット環境が悪く、Step5の実行時にネットワークが切れ、Codespacesのセッションが切れ、復活しなくなりました。
+その後、ネット環境を変更しStep1からやり直しましたが、Step5の公開URLの確認のところで、Incorrect username or password.　となり、確認することが出来ませんでした。
+その為、Step3, 4からやり直すも
+No changes. Your infrastructure matches the configuration.
+となり、
+Releasing state lock. This may take a few moments...
+で解決することが出来なかったため、この第７回は演習を完結させることが絶望的かと思っていましたが、コメントのとおり、しばらく時間を置いたら、公開URLの確認のところでログインすることができました。
+
+■疑問点：
+しばらく、時間を置いたことで、何が起きて改善できたのかが分かりませんでした。
 
 ## 宿題
 
